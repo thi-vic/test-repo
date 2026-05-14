@@ -1,0 +1,27 @@
+<nav class="navbar" [class.scrolled]="scrolled()">
+  <div class="container navbar__inner">
+    <a href="#home" class="navbar__logo">
+      <span class="logo-icon material-icons">storefront</span>
+      <span class="logo-text">ShopVibe</span>
+    </a>
+
+    <ul class="navbar__links" [class.open]="menuOpen()">
+      @for (link of navLinks; track link.label) {
+        <li><a [href]="link.anchor" (click)="closeMenu()">{{ link.label }}</a></li>
+      }
+    </ul>
+
+    <div class="navbar__actions">
+      <button class="cart-btn" (click)="cart.toggleCart()" aria-label="Open cart">
+        <span class="material-icons">shopping_cart</span>
+        @if (cart.totalCount() > 0) {
+          <span class="cart-badge">{{ cart.totalCount() }}</span>
+        }
+      </button>
+
+      <button class="menu-btn" (click)="toggleMenu()" aria-label="Toggle menu">
+        <span class="material-icons">{{ menuOpen() ? 'close' : 'menu' }}</span>
+      </button>
+    </div>
+  </div>
+</nav>
